@@ -13,85 +13,95 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
             color: #ffffff;
             min-height: 100vh;
-            padding: 20px;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
+            padding: 0 20px;
         }
 
-        .header {
+        h1 {
             text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .header h1 {
-            font-size: 3rem;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
+            color: #ff6b6b;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
         }
 
         .search-container {
-            position: relative;
-            max-width: 500px;
-            margin: 0 auto 40px;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
         }
 
-        .search-input {
-            width: 100%;
+        .search-bar {
             padding: 15px 20px;
-            font-size: 1.1rem;
+            font-size: 16px;
             border: none;
-            border-radius: 50px;
+            border-radius: 25px;
+            width: 400px;
+            max-width: 90%;
             background: rgba(255, 255, 255, 0.1);
-            color: #ffffff;
-            backdrop-filter: blur(10px);
+            color: white;
             outline: none;
+            backdrop-filter: blur(10px);
             transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
-        .search-input:focus {
-            background: rgba(255, 255, 255, 0.15);
+        .search-bar::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-bar:focus {
+            background: rgba(255, 255, 255, 0.2);
             transform: scale(1.02);
-        }
-
-        .search-input::placeholder {
-            color: rgba(255, 255, 255, 0.6);
+            border-color: #ff6b6b;
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
         }
 
         .movies-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 25px;
-            margin-bottom: 40px;
+            gap: 30px;
+            padding: 20px 0;
         }
 
         .movie-card {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 15px;
-            overflow: hidden;
+            padding: 0;
+            text-align: center;
             transition: all 0.3s ease;
             cursor: pointer;
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
         }
 
         .movie-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.4);
+            background: rgba(255, 255, 255, 0.15);
         }
 
         .movie-poster {
             width: 100%;
-            height: 375px;
+            height: 350px;
             object-fit: cover;
             transition: transform 0.3s ease;
         }
@@ -105,9 +115,10 @@
         }
 
         .movie-title {
-            font-size: 1.2rem;
-            font-weight: 600;
+            font-size: 1.2em;
+            font-weight: bold;
             margin-bottom: 10px;
+            color: #ff6b6b;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -117,18 +128,40 @@
         .movie-rating {
             display: flex;
             align-items: center;
-            gap: 8px;
+            justify-content: center;
+            gap: 5px;
             color: #ffd700;
+            font-weight: bold;
         }
 
         .star {
-            font-size: 1.2rem;
+            color: #ffd700;
+            font-size: 1.1em;
         }
 
-        .rating-text {
-            color: rgba(255, 255, 255, 0.8);
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.5em;
+            color: #ff6b6b;
         }
 
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border-left-color: #ff6b6b;
+            margin: 20px auto;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Modal Styles */
         .modal {
             display: none;
             position: fixed;
@@ -137,32 +170,33 @@
             top: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.8);
+            background-color: rgba(0, 0, 0, 0.8);
             backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         .modal-content {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            margin: 5% auto;
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            margin: 3% auto;
             padding: 0;
             border-radius: 20px;
             width: 90%;
-            max-width: 800px;
+            max-width: 900px;
             position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.3s ease;
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            animation: modalSlideIn 0.3s ease;
         }
 
-        @keyframes modalSlideIn {
-            from {
-                transform: translateY(-50px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
         }
 
         .modal-header {
@@ -175,30 +209,20 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            filter: brightness(0.3);
-        }
-
-        .modal-poster {
-            position: absolute;
-            left: 30px;
-            bottom: -50px;
-            width: 150px;
-            height: 225px;
-            object-fit: cover;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            filter: brightness(0.4);
         }
 
         .close {
             position: absolute;
-            top: 20px;
-            right: 25px;
-            color: #ffffff;
+            top: 15px;
+            right: 20px;
+            color: #fff;
             font-size: 35px;
             font-weight: bold;
             cursor: pointer;
             z-index: 10;
             transition: all 0.3s ease;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
         }
 
         .close:hover {
@@ -206,19 +230,30 @@
             transform: scale(1.1);
         }
 
+        .modal-poster {
+            position: absolute;
+            left: 30px;
+            bottom: -60px;
+            width: 180px;
+            height: 270px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
         .modal-body {
             padding: 30px;
-            padding-left: 200px;
+            padding-left: 240px;
+            padding-top: 40px;
         }
 
         .modal-title {
-            font-size: 2.5rem;
-            font-weight: 700;
+            font-size: 2.5em;
+            font-weight: bold;
             margin-bottom: 15px;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #ff6b6b;
+            line-height: 1.2;
         }
 
         .modal-rating {
@@ -226,28 +261,42 @@
             align-items: center;
             gap: 10px;
             margin-bottom: 20px;
-            font-size: 1.2rem;
+            font-size: 1.3em;
         }
 
         .modal-meta {
             display: flex;
-            gap: 20px;
+            gap: 15px;
             margin-bottom: 25px;
             flex-wrap: wrap;
         }
 
         .meta-item {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
             padding: 8px 15px;
             border-radius: 20px;
-            font-size: 0.9rem;
+            font-size: 0.9em;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            font-weight: 500;
         }
 
         .modal-overview {
-            font-size: 1.1rem;
-            line-height: 1.6;
+            font-size: 1.1em;
+            line-height: 1.7;
             color: rgba(255, 255, 255, 0.9);
             margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .genres-container {
+            margin-top: 20px;
+        }
+
+        .genres-title {
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-bottom: 10px;
         }
 
         .genres {
@@ -257,59 +306,38 @@
         }
 
         .genre-tag {
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
             padding: 8px 16px;
             border-radius: 20px;
-            font-size: 0.9rem;
+            font-size: 0.9em;
+            border: 1px solid rgba(255, 255, 255, 0.2);
             font-weight: 500;
         }
 
-        .loading {
+        .no-results {
             text-align: center;
-            padding: 40px;
-            font-size: 1.2rem;
-            color: rgba(255, 255, 255, 0.7);
+            padding: 50px;
+            color: #888;
+            font-size: 1.2em;
         }
 
         .error {
             text-align: center;
-            padding: 40px;
+            padding: 50px;
             color: #ff6b6b;
-            font-size: 1.2rem;
-        }
-
-        .spinner {
-            border: 4px solid rgba(255, 255, 255, 0.1);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border-left-color: #4ecdc4;
-            margin: 20px auto;
-            animation: spin 1s ease infinite;
-        }
-
-        @keyframes spin {
-            0% {
-                transform: rotate(0deg);
-            }
-            100% {
-                transform: rotate(360deg);
-            }
+            font-size: 1.2em;
         }
 
         @media (max-width: 768px) {
-            .header h1 {
-                font-size: 2rem;
-            }
-
             .movies-grid {
                 grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-                gap: 15px;
+                gap: 20px;
             }
 
             .modal-content {
+                margin: 5% auto;
                 width: 95%;
-                margin: 10% auto;
             }
 
             .modal-body {
@@ -319,33 +347,45 @@
             }
 
             .modal-poster {
-                width: 100px;
-                height: 150px;
+                width: 120px;
+                height: 180px;
                 top: 20px;
                 left: 20px;
                 bottom: auto;
             }
 
             .modal-title {
-                font-size: 1.8rem;
+                font-size: 1.8em;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .search-bar {
+                width: 95%;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
+    <div class="header">
+        <div class="container">
             <h1>🎬 Movie Catalogue</h1>
             <div class="search-container">
-                <input type="text" class="search-input" id="searchInput" placeholder="Search for movies...">
+                <input type="text" class="search-bar" id="searchInput" placeholder="Search for movies...">
             </div>
         </div>
+    </div>
 
-        <div id="moviesContainer">
-            <div class="loading">
-                <div class="spinner"></div>
-                Loading popular movies...
-            </div>
+    <div class="container">
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            Loading popular movies...
+        </div>
+        <div class="movies-grid" id="moviesGrid"></div>
+        <div class="no-results" id="noResults" style="display: none;">
+            No movies found. Try a different search term.
         </div>
     </div>
 
@@ -357,222 +397,214 @@
                 <img id="modalBackdrop" class="modal-backdrop" src="" alt="">
                 <img id="modalPoster" class="modal-poster" src="" alt="">
             </div>
-            <div class="modal-body">
-                <h2 id="modalTitle" class="modal-title"></h2>
-                <div id="modalRating" class="modal-rating"></div>
-                <div id="modalMeta" class="modal-meta"></div>
-                <p id="modalOverview" class="modal-overview"></p>
-                <div id="modalGenres" class="genres"></div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be populated by JavaScript -->
             </div>
         </div>
     </div>
 
     <script>
         // TMDB API Configuration
-        const API_KEY = 'YOUR_API_KEY_HERE'; // Replace with your TMDB API key
+        const API_KEY = '4e44d9029b1270a757cddc766a1bcb63'; // Demo API key - replace with your own for production
         const BASE_URL = 'https://api.themoviedb.org/3';
-        const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p/w500';
-        const BACKDROP_BASE_URL = 'https://image.tmdb.org/t/p/w1280';
+        const IMG_URL = 'https://image.tmdb.org/t/p/w500';
+        const BACKDROP_URL = 'https://image.tmdb.org/t/p/w1280';
 
         // DOM Elements
-        const moviesContainer = document.getElementById('moviesContainer');
+        const moviesGrid = document.getElementById('moviesGrid');
         const searchInput = document.getElementById('searchInput');
+        const loading = document.getElementById('loading');
+        const noResults = document.getElementById('noResults');
         const modal = document.getElementById('movieModal');
-        const closeModal = document.querySelector('.close');
+        const modalBody = document.getElementById('modalBody');
+        const closeBtn = document.querySelector('.close');
 
-        // State
         let searchTimeout;
-        let currentMovies = [];
 
-        // API Functions
-        async function fetchMovies(endpoint) {
-            try {
-                const response = await fetch(`${BASE_URL}${endpoint}?api_key=${API_KEY}`);
-                if (!response.ok) throw new Error('Failed to fetch movies');
-                return await response.json();
-            } catch (error) {
-                console.error('Error fetching movies:', error);
-                return null;
-            }
-        }
+        // Initialize the app
+        window.addEventListener('DOMContentLoaded', () => {
+            loadPopularMovies();
+            setupEventListeners();
+        });
 
-        async function fetchMovieDetails(movieId) {
-            try {
-                const response = await fetch(`${BASE_URL}/movie/${movieId}?api_key=${API_KEY}`);
-                if (!response.ok) throw new Error('Failed to fetch movie details');
-                return await response.json();
-            } catch (error) {
-                console.error('Error fetching movie details:', error);
-                return null;
-            }
-        }
+        function setupEventListeners() {
+            // Search functionality with debounce
+            searchInput.addEventListener('input', (e) => {
+                clearTimeout(searchTimeout);
+                const query = e.target.value.trim();
 
-        // UI Functions
-        function createMovieCard(movie) {
-            const card = document.createElement('div');
-            card.className = 'movie-card';
-            card.onclick = () => openModal(movie.id);
-
-            const posterUrl = movie.poster_path
-                ? `${IMAGE_BASE_URL}${movie.poster_path}`
-                : 'https://via.placeholder.com/250x375/333/fff?text=No+Image';
-
-            card.innerHTML = `
-                <img class="movie-poster" src="${posterUrl}" alt="${movie.title}" loading="lazy">
-                <div class="movie-info">
-                    <h3 class="movie-title">${movie.title}</h3>
-                    <div class="movie-rating">
-                        <span class="star">⭐</span>
-                        <span class="rating-text">${movie.vote_average.toFixed(1)}/10</span>
-                    </div>
-                </div>
-            `;
-
-            return card;
-        }
-
-        function displayMovies(movies) {
-            if (!movies || movies.length === 0) {
-                moviesContainer.innerHTML = '<div class="error">No movies found</div>';
-                return;
-            }
-
-            moviesContainer.innerHTML = '';
-            const grid = document.createElement('div');
-            grid.className = 'movies-grid';
-
-            movies.forEach(movie => {
-                if (movie.poster_path || movie.title) {
-                    grid.appendChild(createMovieCard(movie));
+                if (query.length > 2) {
+                    searchTimeout = setTimeout(() => {
+                        searchMovies(query);
+                    }, 500);
+                } else if (query.length === 0) {
+                    loadPopularMovies();
                 }
             });
 
-            moviesContainer.appendChild(grid);
-            currentMovies = movies;
+            // Modal functionality
+            closeBtn.addEventListener('click', closeModal);
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            // ESC key to close modal
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
         }
 
-        function showLoading() {
-            moviesContainer.innerHTML = `
-                <div class="loading">
-                    <div class="spinner"></div>
-                    Loading movies...
+        async function loadPopularMovies() {
+            try {
+                showLoading(true);
+                const response = await fetch(`${BASE_URL}/movie/popular?api_key=${API_KEY}`);
+                if (!response.ok) throw new Error('Failed to fetch movies');
+                const data = await response.json();
+                displayMovies(data.results);
+            } catch (error) {
+                console.error('Error loading popular movies:', error);
+                showError('Failed to load popular movies. Please check your internet connection.');
+            }
+        }
+
+        async function searchMovies(query) {
+            try {
+                showLoading(true);
+                const response = await fetch(`${BASE_URL}/search/movie?api_key=${API_KEY}&query=${encodeURIComponent(query)}`);
+                if (!response.ok) throw new Error('Failed to search movies');
+                const data = await response.json();
+                displayMovies(data.results);
+            } catch (error) {
+                console.error('Error searching movies:', error);
+                showError('Failed to search movies. Please try again.');
+            }
+        }
+
+        function displayMovies(movies) {
+            showLoading(false);
+
+            if (!movies || movies.length === 0) {
+                moviesGrid.innerHTML = '';
+                noResults.style.display = 'block';
+                return;
+            }
+
+            noResults.style.display = 'none';
+            moviesGrid.innerHTML = movies
+                .filter(movie => movie.poster_path) // Only show movies with posters
+                .map(movie => createMovieCard(movie)).join('');
+
+            // Add click listeners to movie cards
+            document.querySelectorAll('.movie-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const movieId = card.dataset.movieId;
+                    showMovieDetails(movieId);
+                });
+            });
+        }
+
+        function createMovieCard(movie) {
+            const posterUrl = movie.poster_path
+                ? `${IMG_URL}${movie.poster_path}`
+                : 'https://via.placeholder.com/250x375/333/fff?text=No+Poster';
+
+            const rating = movie.vote_average ? movie.vote_average.toFixed(1) : 'N/A';
+            const title = movie.title || 'Unknown Title';
+
+            return `
+                <div class="movie-card" data-movie-id="${movie.id}">
+                    <img src="${posterUrl}" alt="${title}" class="movie-poster" loading="lazy">
+                    <div class="movie-info">
+                        <div class="movie-title">${title}</div>
+                        <div class="movie-rating">
+                            <span class="star">⭐</span>
+                            <span>${rating}</span>
+                        </div>
+                    </div>
                 </div>
             `;
         }
 
-        function showError(message) {
-            moviesContainer.innerHTML = `<div class="error">${message}</div>`;
+        async function showMovieDetails(movieId) {
+            try {
+                const response = await fetch(`${BASE_URL}/movie/${movieId}?api_key=${API_KEY}`);
+                if (!response.ok) throw new Error('Failed to fetch movie details');
+                const movie = await response.json();
+
+                displayMovieModal(movie);
+            } catch (error) {
+                console.error('Error loading movie details:', error);
+                alert('Failed to load movie details. Please try again.');
+            }
         }
 
-        async function openModal(movieId) {
-            const movieDetails = await fetchMovieDetails(movieId);
+        function displayMovieModal(movie) {
+            const posterUrl = movie.poster_path
+                ? `${IMG_URL}${movie.poster_path}`
+                : 'https://via.placeholder.com/180x270/333/fff?text=No+Poster';
 
-            if (!movieDetails) {
-                alert('Failed to load movie details');
-                return;
-            }
-
-            // Populate modal with movie details
-            document.getElementById('modalTitle').textContent = movieDetails.title;
-            document.getElementById('modalOverview').textContent = movieDetails.overview;
-
-            // Set images
-            const posterUrl = movieDetails.poster_path
-                ? `${IMAGE_BASE_URL}${movieDetails.poster_path}`
-                : 'https://via.placeholder.com/150x225/333/fff?text=No+Image';
-
-            const backdropUrl = movieDetails.backdrop_path
-                ? `${BACKDROP_BASE_URL}${movieDetails.backdrop_path}`
+            const backdropUrl = movie.backdrop_path
+                ? `${BACKDROP_URL}${movie.backdrop_path}`
                 : posterUrl;
 
-            document.getElementById('modalPoster').src = posterUrl;
+            // Set backdrop and poster
             document.getElementById('modalBackdrop').src = backdropUrl;
+            document.getElementById('modalPoster').src = posterUrl;
 
-            // Rating
-            document.getElementById('modalRating').innerHTML = `
-                <span class="star">⭐</span>
-                <span>${movieDetails.vote_average.toFixed(1)}/10</span>
-                <span class="rating-text">(${movieDetails.vote_count} votes)</span>
+            const releaseDate = movie.release_date
+                ? new Date(movie.release_date).getFullYear()
+                : 'Unknown';
+
+            const runtime = movie.runtime
+                ? `${Math.floor(movie.runtime / 60)}h ${movie.runtime % 60}m`
+                : 'Unknown';
+
+            const genres = movie.genres && movie.genres.length > 0
+                ? movie.genres.map(genre => `<span class="genre-tag">${genre.name}</span>`).join('')
+                : '<span class="genre-tag">Unknown</span>';
+
+            modalBody.innerHTML = `
+                <h2 class="modal-title">${movie.title}</h2>
+                <div class="modal-rating">
+                    <span class="star">⭐</span>
+                    <span>${movie.vote_average?.toFixed(1) || 'N/A'}/10</span>
+                    <span style="color: #888; margin-left: 10px;">(${movie.vote_count || 0} votes)</span>
+                </div>
+                <div class="modal-meta">
+                    <div class="meta-item">📅 ${releaseDate}</div>
+                    <div class="meta-item">⏱️ ${runtime}</div>
+                    <div class="meta-item">🗣️ ${movie.original_language?.toUpperCase() || 'Unknown'}</div>
+                </div>
+                <div class="modal-overview">
+                    ${movie.overview || 'No overview available for this movie.'}
+                </div>
+                <div class="genres-container">
+                    <div class="genres-title">Genres:</div>
+                    <div class="genres">${genres}</div>
+                </div>
             `;
-
-            // Meta information
-            const releaseYear = movieDetails.release_date ? new Date(movieDetails.release_date).getFullYear() : 'Unknown';
-            const runtime = movieDetails.runtime ? `${movieDetails.runtime} min` : 'Unknown';
-
-            document.getElementById('modalMeta').innerHTML = `
-                <div class="meta-item">📅 ${releaseYear}</div>
-                <div class="meta-item">⏱️ ${runtime}</div>
-                <div class="meta-item">🗣️ ${movieDetails.original_language.toUpperCase()}</div>
-            `;
-
-            // Genres
-            const genresContainer = document.getElementById('modalGenres');
-            genresContainer.innerHTML = '';
-
-            if (movieDetails.genres && movieDetails.genres.length > 0) {
-                movieDetails.genres.forEach(genre => {
-                    const genreTag = document.createElement('span');
-                    genreTag.className = 'genre-tag';
-                    genreTag.textContent = genre.name;
-                    genresContainer.appendChild(genreTag);
-                });
-            }
 
             modal.style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
         }
 
-        // Event Listeners
-        searchInput.addEventListener('input', (e) => {
-            const query = e.target.value.trim();
-
-            clearTimeout(searchTimeout);
-
-            if (query.length === 0) {
-                loadPopularMovies();
-                return;
-            }
-
-            if (query.length < 2) return;
-
-            searchTimeout = setTimeout(async () => {
-                showLoading();
-                const data = await fetchMovies(`/search/movie&query=${encodeURIComponent(query)}`);
-
-                if (data) {
-                    displayMovies(data.results);
-                } else {
-                    showError('Failed to search movies. Please check your API key.');
-                }
-            }, 500);
-        });
-
-        closeModal.onclick = () => {
+        function closeModal() {
             modal.style.display = 'none';
-        };
-
-        window.onclick = (event) => {
-            if (event.target === modal) {
-                modal.style.display = 'none';
-            }
-        };
-
-        // Initialize app
-        async function loadPopularMovies() {
-            showLoading();
-            const data = await fetchMovies('/movie/popular');
-
-            if (data && data.results) {
-                displayMovies(data.results);
-            } else {
-                showError('Failed to load movies. Please check your API key and internet connection.');
-            }
+            document.body.style.overflow = 'auto'; // Restore scrolling
         }
 
-        // Check API key and load initial content
-        if (API_KEY === 'YOUR_API_KEY_HERE') {
-            showError('Please add your TMDB API key to use this application.<br><br>Get your free API key at: <a href="https://www.themoviedb.org/settings/api" target="_blank" style="color: #4ecdc4;">https://www.themoviedb.org/settings/api</a>');
-        } else {
-            loadPopularMovies();
+        function showLoading(show) {
+            loading.style.display = show ? 'block' : 'none';
+        }
+
+        function showError(message) {
+            showLoading(false);
+            noResults.innerHTML = `<div class="error">${message}</div>`;
+            noResults.style.display = 'block';
         }
     </script>
 </body>
